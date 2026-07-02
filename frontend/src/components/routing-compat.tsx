@@ -1,6 +1,9 @@
 import { Link as RRDLink, useNavigate as RRDuseNavigate, useLocation, useParams } from "react-router-dom";
 import React from "react";
 
+// Re-export Outlet from react-router-dom so layout pages can import it
+export { Outlet } from "react-router-dom";
+
 // Compatibility Link component that supports TanStack Router's 'params' property
 export const Link = React.forwardRef<HTMLAnchorElement, any>(({ to, params, ...props }, ref) => {
   let resolvedTo = to || "";
@@ -56,18 +59,26 @@ export function useRouter() {
   };
 }
 
+interface CreateFileRouteConfig {
+  loader?: (opts: { params: Record<string, string | undefined> }) => any;
+  head?: (opts: { loaderData: any }) => any;
+  component: React.ComponentType<any>;
+  notFoundComponent?: React.ComponentType<any>;
+  errorComponent?: React.ComponentType<any>;
+}
+
 // Dummy createFileRoute to bridge route-level params and data loaders
 export function createFileRoute(path: string) {
-  return (config: any) => {
+  return (config: CreateFileRouteConfig) => {
     const component = config.component;
     if (component) {
-      component.loader = config.loader;
-      component.head = config.head;
-      component.notFoundComponent = config.notFoundComponent;
-      component.errorComponent = config.errorComponent;
+      (component as any).loader = config.loader;
+      (component as any).head = config.head;
+      (component as any).notFoundComponent = config.notFoundComponent;
+      (component as any).errorComponent = config.errorComponent;
     }
     return {
-      useLoaderData: () => {
+      useLoaderData: (): any => {
         const params = useParams();
         if (config.loader) {
           return config.loader({ params });

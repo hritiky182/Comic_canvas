@@ -48,7 +48,7 @@ export default function ComicDetailPage() {
     try {
       await comicApi.like(comic.id);
       setIsLiked(!isLiked);
-      setComic((prev) => ({
+      setComic((prev: any) => ({
         ...prev,
         likes: isLiked ? prev.likes - 1 : prev.likes + 1,
       }));
@@ -56,7 +56,7 @@ export default function ComicDetailPage() {
     } catch (err) {
       // Simulate locally
       setIsLiked(!isLiked);
-      setComic((prev) => ({
+      setComic((prev: any) => ({
         ...prev,
         likes: isLiked ? prev.likes - 1 : prev.likes + 1,
       }));

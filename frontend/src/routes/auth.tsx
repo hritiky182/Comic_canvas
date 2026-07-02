@@ -2,8 +2,8 @@ import { createFileRoute, Link, Outlet } from "@/components/routing-compat";
 import { BookOpen } from "lucide-react";
 import { APP_NAME, APP_TAGLINE } from "@/constants";
 
-export const Route = createFileRoute("/auth")({
-  component: () => (
+function AuthLayout() {
+  return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden lg:block">
         <div className="absolute inset-0 gradient-hero" />
@@ -28,5 +28,11 @@ export const Route = createFileRoute("/auth")({
         </div>
       </div>
     </div>
-  ),
+  );
+}
+
+export default AuthLayout;
+
+export const Route = createFileRoute("/auth")({
+  component: AuthLayout,
 });
