@@ -47,7 +47,11 @@ export function CommentSection({ chapterId }: CommentSectionProps) {
       setLoading(true);
       try {
         const res = await commentApi.listByChapter(chapterId);
-        setComments(res.data);
+        if (res && Array.isArray(res.data)) {
+          setComments(res.data);
+        } else {
+          throw new Error("Response is not an array");
+        }
       } catch (err) {
         console.warn("Failed to fetch comments from backend. Falling back to mock data.", err);
         // Fallback to MOCK_COMMENTS
@@ -346,7 +350,7 @@ export function CommentSection({ chapterId }: CommentSectionProps) {
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={comment.authorAvatar} />
                   <AvatarFallback className="bg-secondary text-secondary-foreground uppercase">
-                    {comment.authorName.slice(0, 2)}
+                    {comment.authorName?.slice(0, 2) || "U"}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 space-y-1">
@@ -470,7 +474,7 @@ export function CommentSection({ chapterId }: CommentSectionProps) {
                       <Avatar className="h-8 w-8">
                         <AvatarImage src={reply.authorAvatar} />
                         <AvatarFallback className="bg-secondary text-secondary-foreground text-xs uppercase">
-                          {reply.authorName.slice(0, 2)}
+                          {reply.authorName?.slice(0, 2) || "U"}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex-1 space-y-1">
