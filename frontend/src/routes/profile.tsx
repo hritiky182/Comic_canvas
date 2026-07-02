@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Camera, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/profile")({
   component: ProfilePage,
 });
 
-function ProfilePage() {
+export default function ProfilePage() {
   const { user } = useAuth();
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">

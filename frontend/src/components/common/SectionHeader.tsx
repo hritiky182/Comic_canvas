@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "@/components/routing-compat";
 import { ArrowRight } from "lucide-react";
 
 export function SectionHeader({

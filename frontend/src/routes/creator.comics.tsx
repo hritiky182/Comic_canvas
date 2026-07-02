@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Plus, MoreHorizontal, Edit, Trash2, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable, type Column } from "@/components/common/DataTable";
@@ -23,7 +23,7 @@ import { comicApi } from "@/api/comicApi";
 
 export const Route = createFileRoute("/creator/comics")({ component: CreatorComics });
 
-function CreatorComics() {
+export default function CreatorComics() {
   const [comics, setComics] = useState<Comic[]>(MOCK_COMICS);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingComic, setEditingComic] = useState<Comic | null>(null);

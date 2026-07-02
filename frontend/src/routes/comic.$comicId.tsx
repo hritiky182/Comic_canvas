@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@/components/routing-compat";
 import { Bookmark, Crown, Eye, Flame, Lock, Play, Star, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/comic/$comicId")({
   component: ComicDetailPage,
 });
 
-function ComicDetailPage() {
+export default function ComicDetailPage() {
   const { comic: initialComic } = Route.useLoaderData();
   const { isAuthenticated } = useAuth();
   const chapters = MOCK_CHAPTERS;

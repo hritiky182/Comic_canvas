@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Eye, Users, DollarSign, BookOpen } from "lucide-react";
 import { StatCard } from "@/components/common/StatCard";
 import { DataTable, type Column } from "@/components/common/DataTable";
@@ -8,7 +8,7 @@ import type { Comic } from "@/types";
 
 export const Route = createFileRoute("/creator/analytics")({ component: CreatorAnalytics });
 
-function CreatorAnalytics() {
+export default function CreatorAnalytics() {
   const columns: Column<Comic>[] = [
     { key: "title", header: "Title" },
     { key: "views", header: "Views", render: (c) => compactNumber(c.views) },

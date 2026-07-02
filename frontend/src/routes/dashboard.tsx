@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@/components/routing-compat";
 import { BookOpen, Bookmark, History, Crown, Bell } from "lucide-react";
 import { StatCard } from "@/components/common/StatCard";
 import { SectionHeader } from "@/components/common/SectionHeader";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/dashboard")({
   component: ReaderDashboard,
 });
 
-function ReaderDashboard() {
+export default function ReaderDashboard() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Hi there 👋</h1>

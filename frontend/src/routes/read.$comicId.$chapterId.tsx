@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useRouter } from "@/components/routing-compat";
 import { ArrowLeft, ChevronLeft, ChevronRight, List, Lock, Maximize2, Crown, Heart } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ function ReaderPageImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function ReaderPage() {
+export default function ReaderPage() {
   const { comic, chapter: initialChapter, prev, next } = Route.useLoaderData();
   const router = useRouter();
   const { isAuthenticated } = useAuth();

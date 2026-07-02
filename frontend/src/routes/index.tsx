@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@/components/routing-compat";
 import { ArrowRight, Flame, Sparkles, Clock, History, Compass, Crown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/common/SectionHeader";
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-function HomePage() {
+export default function HomePage() {
   const { isAuthenticated } = useAuth();
   const featured = MOCK_COMICS[0];
   const trending = MOCK_COMICS.slice(0, 10);

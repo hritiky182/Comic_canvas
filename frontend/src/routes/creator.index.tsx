@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@/components/routing-compat";
 import { BookOpen, FileText, Eye, Users, DollarSign, Plus } from "lucide-react";
 import { StatCard } from "@/components/common/StatCard";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/creator/")({ component: CreatorDashboard });
 
-function CreatorDashboard() {
+export default function CreatorDashboard() {
   const comics = MOCK_COMICS.slice(0, 6);
 
   const columns: Column<Comic>[] = [

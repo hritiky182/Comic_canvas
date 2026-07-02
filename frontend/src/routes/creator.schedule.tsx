@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Calendar as CalendarIcon, Clock, Send, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,7 +7,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export const Route = createFileRoute("/creator/schedule")({ component: CreatorSchedule });
 
-function CreatorSchedule() {
+export default function CreatorSchedule() {
   return (
     <div className="px-4 py-8 sm:px-8">
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Scheduling</h1>

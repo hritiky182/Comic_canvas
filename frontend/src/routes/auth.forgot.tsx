@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@/components/routing-compat";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,7 +11,7 @@ const schema = z.object({ email: z.string().email() });
 
 export const Route = createFileRoute("/auth/forgot")({ component: ForgotPage });
 
-function ForgotPage() {
+export default function ForgotPage() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema), defaultValues: { email: "" },
   });

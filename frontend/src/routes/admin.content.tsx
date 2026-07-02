@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Button } from "@/components/ui/button";
 import { DataTable, type Column } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/badge";
@@ -7,7 +7,7 @@ import type { Comic } from "@/types";
 
 export const Route = createFileRoute("/admin/content")({ component: AdminContent });
 
-function AdminContent() {
+export default function AdminContent() {
   const cols: Column<Comic>[] = [
     { key: "title", header: "Title",
       render: (c) => (

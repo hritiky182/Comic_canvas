@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/creator/settings")({ component: CreatorSettings });
 
-function CreatorSettings() {
+export default function CreatorSettings() {
   return (
     <div className="px-4 py-8 sm:px-8">
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Studio settings</h1>

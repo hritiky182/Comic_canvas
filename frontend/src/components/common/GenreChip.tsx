@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "@/components/routing-compat";
 import type { Genre } from "@/types";
 
 export function GenreChip({ genre }: { genre: Genre }) {

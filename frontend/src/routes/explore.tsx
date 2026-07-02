@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/explore")({
   component: ExplorePage,
 });
 
-function ExplorePage() {
+export default function ExplorePage() {
   const [q, setQ] = useState("");
   const [genre, setGenre] = useState<string | "all">("all");
   const [status, setStatus] = useState<string | "all">("all");

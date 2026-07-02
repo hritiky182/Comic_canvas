@@ -6,7 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-} from "@tanstack/react-router";
+} from "@/components/routing-compat";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -115,7 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function RootComponent() {
+export default function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (

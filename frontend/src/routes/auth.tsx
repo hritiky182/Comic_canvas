@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet } from "@/components/routing-compat";
 import { BookOpen } from "lucide-react";
 import { APP_NAME, APP_TAGLINE } from "@/constants";
 

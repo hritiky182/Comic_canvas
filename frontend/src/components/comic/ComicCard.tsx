@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "@/components/routing-compat";
 import type { Comic } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { compactNumber } from "@/utils/format";

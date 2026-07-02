@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@/components/routing-compat";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,7 +17,7 @@ type FormValues = z.infer<typeof schema>;
 
 export const Route = createFileRoute("/auth/register")({ component: RegisterPage });
 
-function RegisterPage() {
+export default function RegisterPage() {
   const { login } = useAuth();
   const router = useRouter();
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({

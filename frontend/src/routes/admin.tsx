@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useRouter } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useRouter } from "@/components/routing-compat";
 import { LayoutDashboard, Users, FileWarning, Flag, BarChart3 } from "lucide-react";
 import { DashboardSidebar } from "@/components/layout/DashboardSidebar";
 import { useAuth } from "@/contexts/AuthContext";
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-function AdminLayout() {
+export default function AdminLayout() {
   const { role } = useAuth();
   const router = useRouter();
 

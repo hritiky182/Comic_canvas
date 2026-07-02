@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Bell, CheckCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MOCK_NOTIFICATIONS } from "@/utils/mockData";
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/notifications")({
   component: NotificationsPage,
 });
 
-function NotificationsPage() {
+export default function NotificationsPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="flex items-center justify-between">

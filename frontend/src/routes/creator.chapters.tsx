@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Plus, GripVertical, Upload, Crown, FileText, Trash2, ArrowUp, ArrowDown, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +13,7 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/creator/chapters")({ component: CreatorChapters });
 
-function CreatorChapters() {
+export default function CreatorChapters() {
   const [pages, setPages] = useState<string[]>(MOCK_CHAPTERS[0].pages);
   const [chapterNumber, setChapterNumber] = useState(25);
   const [comicName, setComicName] = useState("Solo Ascension");

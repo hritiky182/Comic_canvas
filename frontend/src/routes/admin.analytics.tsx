@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { StatCard } from "@/components/common/StatCard";
 import { Users, BookOpen, DollarSign, Activity } from "lucide-react";
 
 export const Route = createFileRoute("/admin/analytics")({ component: AdminAnalytics });
 
-function AdminAnalytics() {
+export default function AdminAnalytics() {
   return (
     <div className="px-4 py-8 sm:px-8">
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Platform analytics</h1>

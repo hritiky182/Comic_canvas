@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Users, BookOpen, DollarSign, AlertTriangle } from "lucide-react";
 import { StatCard } from "@/components/common/StatCard";
 
 export const Route = createFileRoute("/admin/")({ component: AdminOverview });
 
-function AdminOverview() {
+export default function AdminOverview() {
   return (
     <div className="px-4 py-8 sm:px-8">
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Platform overview</h1>

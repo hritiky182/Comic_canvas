@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { DataTable, type Column } from "@/components/common/DataTable";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ const ROWS: Report[] = [
 
 export const Route = createFileRoute("/admin/reports")({ component: AdminReports });
 
-function AdminReports() {
+export default function AdminReports() {
   const cols: Column<Report>[] = [
     { key: "type", header: "Type" },
     { key: "target", header: "Target" },

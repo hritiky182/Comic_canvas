@@ -1,18 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ComicGrid } from "@/components/comic/ComicGrid";
 import { MOCK_COMICS } from "@/utils/mockData";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "@tanstack/react-router";
+import { Link } from "@/components/routing-compat";
 
 export const Route = createFileRoute("/library")({
   head: () => ({ meta: [{ title: "Your library — Panelverse" }] }),
   component: LibraryPage,
 });
 
-function LibraryPage() {
+export default function LibraryPage() {
   const saved = MOCK_COMICS.slice(0, 12);
   const favorites = MOCK_COMICS.slice(2, 8);
   const reading = MOCK_COMICS.slice(4, 10);

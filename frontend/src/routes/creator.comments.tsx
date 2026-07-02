@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from "@/components/routing-compat";
 import { MOCK_COMMENTS } from "@/utils/mockData";
 import { timeAgo } from "@/utils/format";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/creator/comments")({ component: CreatorComments });
 
-function CreatorComments() {
+export default function CreatorComments() {
   return (
     <div className="px-4 py-8 sm:px-8">
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Comments</h1>
